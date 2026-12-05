@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect } from "react";
+
+const SPEED = 32;          // pixels per second: a slow, readable glide
+const START_AFTER = 6500;  // ms: let the names finish writing on the card first
+const RESUME_AFTER = 2300; // ms after the guest lets go
+
+/**
+ * Slowly scrolls the page by itself. Any touch, click, wheel or key press stops it at once;
+ * 2.3 seconds after the guest lets go it carries on from wherever they left the page.
+ * It also waits while the guest is typing (RSVP) or using the map, and stops at the bottom.
+ */
+export default function AutoScroll() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    history.scrollRestoration = "manual";
+
+    let held = false;   // a finger or mouse button is down, or a field/map has focus
+    let waitUntil = performance.now() + START_AFTER;
+    let pos = window.scrollY;
+    let last = 0;
+    let raf = 0;
+
+    const hold = () => { held = true; };
+    const release = () => { held = false; waitUntil = performance.now() + RESUME_AFTER; };
+    const nudge = () => { waitUntil = performance.now() + RESUME_AFTER; }; // wheel / keys: pause, then resume
+    const onFocusIn = (e: FocusEvent) => { if ((e.target as Element).matches?.("input, textarea, select")) hold(); };
+    const onFocusOut = (e: FocusEvent) => { if ((e.target as Element).matches?.("input, textarea, select")) release(); };
+    // Tapping into the map iframe moves focus out of this page.
+    const onBlur = () => hold();
+    const onFocus = () => release();
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - (last || now), 50) / 1000;
+      last = now;
+      if (held || now < waitUntil) {
+        pos = window.scrollY; // pick up from wherever the guest left it
+      } else {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (pos < max - 1) {
+          pos = Math.min(max, pos + SPEED * dt);
+          window.scrollTo({ top: pos, behavior: "instant" });
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    const opts = { passive: true } as const;
+    const listeners: [EventTarget, string, EventListener][] = [
+      [window, "touchstart", hold],
+      [window, "touchend", release],
+      [window, "touchcancel", release],
+      [window, "mousedown", hold],
+      [window, "mouseup", release],
+      [window, "wheel", nudge],
+      [window, "keydown", nudge],
+      [window, "blur", onBlur],
+      [window, "focus", onFocus],
+      [document, "focusin", onFocusIn as EventListener],
+      [document, "focusout", onFocusOut as EventListener]
+    ];
+    listeners.forEach(([t, ev, fn]) => t.addEventListener(ev, fn, opts));
+    return () => {
+      cancelAnimationFrame(raf);
+      listeners.forEach(([t, ev, fn]) => t.removeEventListener(ev, fn));
+    };
+  }, []);
+
+  return null;
+}
