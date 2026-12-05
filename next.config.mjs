@@ -1,0 +1,14 @@
+// Static export so the site can be hosted on GitHub Pages (or any static host).
+// On GitHub Pages the site lives under /wedding, so the deploy workflow sets PAGES_BASE_PATH.
+const basePath = process.env.PAGES_BASE_PATH || "";
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  env: { NEXT_PUBLIC_BASE_PATH: basePath }
+};
+
+export default nextConfig;
