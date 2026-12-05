@@ -181,34 +181,36 @@ img { display: block; max-width: 100%; height: auto; }
 @keyframes frameIn { from { opacity: 0; transform: scaleX(.2); } }
 
 /* ticket-style frame with notched corners, as on the printed card */
-/* event boxes on the card: the engagement is filled green and glows, the wedding is a plain ivory frame */
+/* event boxes on the card: both ivory like the print; the engagement is warmer, framed twice in gold and softly glowing */
 .evbox { position: relative; padding: 14px 10px 13px; background: rgb(255 255 255 / .45); --frame: var(--gold); }
 .evbox.hi {
-  --frame: var(--gold-hi);
-  background: radial-gradient(120% 90% at 50% 0%, #2c5640, var(--green) 70%);
-  color: #fff8ea;
-  box-shadow: 0 12px 26px rgb(29 58 43 / .35);
+  --frame: var(--gold);
+  padding-block: 16px 15px;
+  background: linear-gradient(180deg, #fffaf0, #f6ebd6);
+  box-shadow: inset 0 0 0 5px rgb(255 250 240 / .9), inset 0 0 0 6px rgb(176 141 87 / .55), 0 10px 24px rgb(140 107 58 / .18);
   overflow: hidden;
 }
-.evbox.hi.a-frame { animation: fadeIn .7s ease var(--d) both, glow 3s ease-in-out calc(var(--d) + 1.5s) infinite; }
-.evbox.hi::after { /* a gold sheen that sweeps across now and then */
+.evbox.hi.a-frame { animation: fadeIn .7s ease var(--d) both, glow 3.2s ease-in-out calc(var(--d) + 1.5s) infinite; }
+.evbox.hi::after { /* a soft gold sheen that sweeps across now and then */
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, #0000 40%, rgb(232 207 148 / .28) 50%, #0000 60%) no-repeat;
+  background: linear-gradient(105deg, #0000 40%, rgb(255 255 255 / .75) 50%, #0000 60%) no-repeat;
   background-size: 250% 100%;
-  animation: sweep 4.5s ease-in-out calc(var(--d) + 1.2s) infinite;
+  animation: sweep 5s ease-in-out calc(var(--d) + 1.2s) infinite;
 }
-@keyframes glow { 0%, 100% { box-shadow: 0 12px 26px rgb(29 58 43 / .35), 0 0 0 0 rgb(176 141 87 / 0); } 50% { box-shadow: 0 12px 26px rgb(29 58 43 / .35), 0 0 0 6px rgb(176 141 87 / .28); } }
+@keyframes glow {
+  0%, 100% { box-shadow: inset 0 0 0 5px rgb(255 250 240 / .9), inset 0 0 0 6px rgb(176 141 87 / .55), 0 10px 24px rgb(140 107 58 / .18), 0 0 0 0 rgb(176 141 87 / 0); }
+  50% { box-shadow: inset 0 0 0 5px rgb(255 250 240 / .9), inset 0 0 0 6px rgb(176 141 87 / .55), 0 10px 24px rgb(140 107 58 / .18), 0 0 0 5px rgb(232 207 148 / .45); }
+}
 @keyframes sweep { 0% { background-position: 120% 0; } 45%, 100% { background-position: -120% 0; } }
 .ev-icon { display: block; width: 30px; height: 30px; margin: 0 auto 4px; color: var(--gold-lo); }
-.evbox.hi .ev-icon { width: 36px; height: 36px; color: var(--gold-hi); }
+.evbox.hi .ev-icon { width: 36px; height: 36px; color: var(--gold); }
 .ev-name { font: 600 clamp(14px, 3.6vw, 17px)/1.2 var(--caps); letter-spacing: .1em; color: var(--green); }
-.evbox.hi .ev-name { color: var(--gold-hi); font-size: clamp(16px, 4.2vw, 20px); }
+.evbox.hi .ev-name { font-size: clamp(16px, 4.2vw, 20px); color: var(--gold-lo); }
 .ev-date { font-size: clamp(17px, 4.3vw, 21px); font-weight: 700; color: var(--green); margin-top: 4px; font-variant-numeric: lining-nums; }
-.evbox.hi .ev-date { color: #fff8ea; font-size: clamp(19px, 4.8vw, 23px); }
+.evbox.hi .ev-date { font-size: clamp(19px, 4.8vw, 23px); }
 .ev-day { font: italic 600 clamp(16px, 4vw, 19px)/1.3 var(--serif); color: var(--gold-lo); }
-.evbox.hi .ev-day { color: var(--gold-hi); }
 .ev-venue { font-size: clamp(15px, 3.8vw, 18px); font-weight: 600; line-height: 1.3; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); text-wrap: balance; }
-.evbox.hi .ev-venue { color: #efe7d8; border-top-color: rgb(232 207 148 / .35); }
+.evbox.hi .ev-venue { color: var(--ink); border-top-color: rgb(176 141 87 / .45); }
 .evbox::before, .ticket::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border: 1px solid var(--frame, #8a7d70);
