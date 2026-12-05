@@ -56,9 +56,12 @@ export const wedding = {
 
   bestWishes: "Family & Friends",
 
+  // Where the site lives. Link previews (WhatsApp, Facebook, etc.) need full addresses for the card picture.
+  siteUrl: "https://abhinav-thaj.github.io/wedding/",
+
   // RSVP: WhatsApp number with country code, digits only (e.g. "919876543210").
   // Leave empty to hide the "Confirm Attendance" section.
-  whatsapp: "917510298035",
+  whatsapp: "",
   whatsappName: "the family",
   maxGuests: 8,
 
