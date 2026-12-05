@@ -56,5 +56,9 @@ window.WEDDING = {
   maxGuests: 8,
 
   // Optional phone number shown at the bottom, e.g. "+91 98765 43210"
-  phone: ""
+  phone: "",
+
+  // Optional background music: put an mp3 in assets/ and write its path, e.g. "assets/music.mp3".
+  // A small music button appears; it only plays when a guest taps it.
+  music: ""
 };
