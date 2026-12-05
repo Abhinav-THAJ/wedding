@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 
 const SPEED = 32;          // pixels per second: a slow, readable glide
-const START_AFTER = 6500;  // ms: let the names finish writing on the card first
+const START_AFTER = 6500;  // ms: without the church intro, let the card play in first
+const AFTER_INTRO = 3800;  // ms after the names land on the card: let its details arrive first
 const RESUME_AFTER = 2300; // ms after the guest lets go
 
 /**
@@ -17,7 +18,9 @@ export default function AutoScroll() {
     history.scrollRestoration = "manual";
 
     let held = false;   // a finger or mouse button is down, or a field/map has focus
-    let waitUntil = performance.now() + START_AFTER;
+    const root = document.documentElement;
+    let waitingIntro = !root.classList.contains("landed");
+    let waitUntil = waitingIntro ? Infinity : performance.now() + START_AFTER;
     let pos = window.scrollY;
     let last = 0;
     let raf = 0;
@@ -34,6 +37,10 @@ export default function AutoScroll() {
     const tick = (now: number) => {
       const dt = Math.min(now - (last || now), 50) / 1000;
       last = now;
+      if (waitingIntro && root.classList.contains("landed")) {
+        waitingIntro = false;
+        waitUntil = now + AFTER_INTRO;
+      }
       if (held || now < waitUntil) {
         pos = window.scrollY; // pick up from wherever the guest left it
       } else {

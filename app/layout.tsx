@@ -25,9 +25,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${script.variable} ${caps.variable} ${serif.variable}`}>
       <head>
-        {/* Without JavaScript nothing triggers the scroll reveals, so show everything straight away */}
+        {/* Without JavaScript nothing triggers the church opening or the scroll reveals, so show the card straight away */}
         <noscript>
-          <style>{`.rv, .rv *, .rv *::before, .rv *::after { animation: none !important; }`}</style>
+          <style>{`.rv, .rv *, .rv *::before, .rv *::after { animation: none !important; }
+.intro-ov, .intro-names { display: none !important; }
+.hero, .hero *, .hero *::before, .hero *::after { animation-play-state: running !important; }
+.petals { visibility: visible !important; }`}</style>
         </noscript>
       </head>
       <body>{children}</body>

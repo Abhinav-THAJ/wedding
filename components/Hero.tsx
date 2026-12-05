@@ -19,9 +19,10 @@ function EventBox({ ev, icon, highlight, delay }: { ev: WeddingEvent; icon: stri
   );
 }
 
-// The printed card. Everything here animates on load with CSS alone (see "Hero entrance" in globals.css),
-// in this order: roses bloom, verse, invitation, bride's family, names written one after the other,
-// groom's family, the engagement box (highlighted), the wedding box, the couple walking in, best wishes.
+// The printed card. It animates with CSS alone (see "Hero entrance" in globals.css). The church intro
+// (Intro.tsx) holds it paused until the names have flown onto it, so the times below count from then:
+// names (surnames write in), "with", roses bloom, verse, invitation, both families,
+// the engagement box (highlighted), the wedding box, the couple walking in, best wishes.
 export default function Hero() {
   const A = W.first;
   const B = W.second;
@@ -33,25 +34,25 @@ export default function Hero() {
       <img className="fl fl-bl" src={asset("/assets/floral-bl.webp")} alt="" width={480} height={424} />
 
       <div className="hero-text">
-        <p className="verse a-blur" style={d(0.5)}>
+        <p className="verse a-blur" style={d(0.7)}>
           <span>{W.verse}</span>
           <span className="verse-ref">– {W.verseRef} –</span>
         </p>
-        <p className="invite a-up" style={d(0.95)}>{W.invite}</p>
+        <p className="invite a-up" style={d(1.0)}>{W.invite}</p>
 
-        <p className="parents a-up" style={d(1.3)}>
+        <p className="parents a-up" style={d(1.25)}>
           {parentsLine(A)}
           <br />
           <span className="home">{A.home}</span>
         </p>
 
         <h1 className="names">
-          <ScriptName name={A.full} className="nm" delay={1.65} />
-          <span className="with a-pop" style={d(3.0)}>with</span>
-          <ScriptName name={B.full} className="nm" delay={3.2} />
+          <ScriptName name={A.full} className="nm" delay={0.05} />
+          <span className="with a-pop" style={d(0.3)}>with</span>
+          <ScriptName name={B.full} className="nm" delay={0.4} />
         </h1>
 
-        <p className="parents a-up" style={d(4.45)}>
+        <p className="parents a-up" style={d(1.45)}>
           {parentsLine(B)}
           <br />
           <span className="home">{B.home}</span>
@@ -60,15 +61,15 @@ export default function Hero() {
 
       <div className="hero-foot">
         <div className="hero-left">
-          <EventBox ev={W.engagement} icon="rings" highlight delay={4.8} />
-          <EventBox ev={W.wedding} icon="church" delay={5.15} />
-          <p className="wishes a-up" style={d(5.7)}>
+          <EventBox ev={W.engagement} icon="rings" highlight delay={1.9} />
+          <EventBox ev={W.wedding} icon="church" delay={2.2} />
+          <p className="wishes a-up" style={d(2.7)}>
             With best wishes from {W.bestWishes}
           </p>
         </div>
         <img
           className="couple a-walk"
-          style={d(4.7)}
+          style={d(2.0)}
           src={asset("/assets/couple.webp")}
           alt="Illustration of the bride and groom walking hand in hand"
           width={386}
@@ -76,7 +77,7 @@ export default function Hero() {
         />
       </div>
 
-      <a className="scroll-cue a-up" style={d(6.1)} href="#countdown" aria-label="Scroll to the details">
+      <a className="scroll-cue a-up" style={d(3.1)} href="#countdown" aria-label="Scroll to the details">
         <span />
       </a>
     </header>
