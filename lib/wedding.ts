@@ -58,7 +58,7 @@ export const wedding = {
 
   // RSVP: WhatsApp number with country code, digits only (e.g. "919876543210").
   // Leave empty to hide the "Confirm Attendance" section.
-  whatsapp: "",
+  whatsapp: "917510298035",
   whatsappName: "the family",
   maxGuests: 8,
 

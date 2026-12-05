@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { wedding as W } from "@/lib/wedding";
 import Reveal from "./Reveal";
 import { Icon } from "./Ornaments";
+import { longDate, parseWall, weekday } from "@/lib/dates";
 
 /** Shown only when a WhatsApp number is set in lib/wedding.ts. Opens WhatsApp with the reply written out. */
 export default function Rsvp() {
@@ -41,7 +42,10 @@ export default function Rsvp() {
         <p className="pre">Kindly respond</p>
         <h2 className="title dark" id="rsvpTitle">Confirm Attendance</h2>
         <Icon id="flourish" className="flourish draw" />
-        <p className="muted">Your reply goes to {W.whatsappName} on WhatsApp.</p>
+        <p className="muted">
+          For the {W.engagement.name.toLowerCase()} on {weekday(parseWall(W.engagement.date))}, {longDate(parseWall(W.engagement.date))}.
+          Your reply goes to {W.whatsappName} on WhatsApp.
+        </p>
 
         <form className="form" onSubmit={submit} noValidate>
           <label htmlFor="fName">Your name</label>
