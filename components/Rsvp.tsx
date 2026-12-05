@@ -25,7 +25,7 @@ export default function Rsvp() {
     setError(false);
     try { localStorage.setItem("rsvp-name", n); } catch {}
     const lines = [
-      `RSVP: ${W.first} & ${W.second}'s wedding`,
+      `RSVP: ${W.first.name} & ${W.second.name}'s engagement`,
       `Name: ${n}`,
       attending === "yes" ? `Joyfully accepts (${guests} ${guests === "1" ? "guest" : "guests"})` : "Regretfully declines"
     ];

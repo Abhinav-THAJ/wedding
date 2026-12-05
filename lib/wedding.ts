@@ -1,38 +1,49 @@
 /*
   ─────────────────────────────────────────────────────────────
   EDIT THIS FILE to change anything on the invitation.
-  "first" is the name shown first (here the bride, whose family is hosting).
+  Wording follows the printed card. "first" is shown first (Jose), "second" after (Vibina).
   Dates are the venue's local time, "YYYY-MM-DDTHH:MM" (24-hour clock),
   and utcOffset is that place's offset from UTC (India is "+05:30").
   ─────────────────────────────────────────────────────────────
 */
 export const wedding = {
-  first: "Vibina",
-  firstFull: "Vibina Vincent",
-  second: "Jose",
-  secondFull: "Jose Varghese",
+  first: {
+    name: "Jose",
+    full: "Jose Varghese",
+    relation: "S/o.",
+    side: "Groom's parents",
+    parents: ["Mr. P T Varghese", "Mrs. Molly Varghese"],
+    home: "Potteparambil House, South Thanissery"
+  },
+  second: {
+    name: "Vibina",
+    full: "Vibina Vincent",
+    relation: "D/o.",
+    side: "Bride's parents",
+    parents: ["Mr. Vincent V A", "Mrs. Bindu Vincent"],
+    home: "Veliyath House, West Angadi, Koratty"
+  },
 
   verse: "The Lord has done great things for us and we are filled with joy",
   verseRef: "Psalm 126:3",
-
-  // Hosts (bride's parents) and the invitation wording
-  hosts: "Mr. Vincent V A & Mrs. Bindu Vincent",
-  hostsHome: "Veliyath House, West Angadi, Koratty",
-  invite: "With family, we cordially invite you to the Marriage of our Daughter",
-  secondParents: "S/o Mr. P T Varghese & Mrs. Moly Varghese",
-  secondHome: "Potteparambil House, South Thanissery",
-
-  // Shown side by side in the marriage section, in this order
-  families: [
-    { side: "Bride's parents", names: ["Mr. Vincent V A", "Mrs. Bindu Vincent"], home: "Veliyath House, West Angadi, Koratty" },
-    { side: "Groom's parents", names: ["Mr. P T Varghese", "Mrs. Moly Varghese"], home: "Potteparambil House, South Thanissery" }
-  ],
+  invite: "With family, we cordially invite you to the Wedding of",
 
   timezone: "Asia/Kolkata",
   utcOffset: "+05:30",
 
-  marriage: {
-    name: "Marriage",
+  // The highlighted event: the countdown, calendar, map and "Add to calendar" are for this one.
+  engagement: {
+    name: "Engagement",
+    date: "2027-01-13T12:00",
+    durationHours: 2,
+    venue: "St. Mary's Forane Church",
+    place: "Koratty",
+    maps: "https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Koratty",
+    mapEmbedQuery: "St. Mary's Forane Church, Koratty, Kerala"
+  },
+
+  wedding: {
+    name: "Wedding",
     date: "2027-01-17T15:00",
     durationHours: 3,
     venue: "St. Xavier's Church",
@@ -41,20 +52,12 @@ export const wedding = {
     mapEmbedQuery: "St. Xavier's Church, South Thanissery, Mala, Kerala"
   },
 
-  engagement: {
-    name: "Engagement",
-    date: "2027-01-13T12:00",
-    venue: "St. Mary's Forane Church",
-    place: "Koratty",
-    maps: "https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Koratty"
-  },
-
   bestWishes: "Family & Friends",
 
   // RSVP: WhatsApp number with country code, digits only (e.g. "919876543210").
   // Leave empty to hide the "Confirm Attendance" section.
   whatsapp: "",
-  whatsappName: "the Vincent family",
+  whatsappName: "the family",
   maxGuests: 8,
 
   // Optional phone number shown at the bottom, e.g. "+91 98765 43210"
@@ -66,3 +69,8 @@ export const wedding = {
 };
 
 export type Wedding = typeof wedding;
+export type Person = Wedding["first"];
+export type WeddingEvent = Wedding["engagement"];
+
+/** "S/o. Mr. P T Varghese & Mrs. Molly Varghese" */
+export const parentsLine = (p: Person) => `${p.relation} ${p.parents.join(" & ")}`;

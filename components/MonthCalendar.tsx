@@ -1,39 +1,41 @@
 import { wedding as W } from "@/lib/wedding";
 import { monthGrid, monthName, parseWall, weekday } from "@/lib/dates";
 
-/** January 2027 with the marriage day filled and the engagement day ringed. Days pop in one by one. */
+/** January 2027 with the engagement day filled (the highlighted event) and the wedding day ringed. Days pop in one by one. */
 export default function MonthCalendar() {
-  const wed = parseWall(W.marriage.date);
-  const eng = parseWall(W.engagement.date);
-  const { first, days } = monthGrid(wed.y, wed.m);
-  const engHere = eng.y === wed.y && eng.m === wed.m;
+  const main = W.engagement;
+  const other = W.wedding;
+  const hi = parseWall(main.date);
+  const lo = parseWall(other.date);
+  const { first, days } = monthGrid(hi.y, hi.m);
+  const loHere = lo.y === hi.y && lo.m === hi.m;
 
   const cells: React.ReactNode[] = [];
   for (let i = 0; i < first; i++) cells.push(<span key={`b${i}`} />);
-  for (let d = 1; d <= days; d++) {
-    const kind = d === wed.d ? "wed" : engHere && d === eng.d ? "eng" : "";
+  for (let n = 1; n <= days; n++) {
+    const kind = n === hi.d ? "hi" : loHere && n === lo.d ? "lo" : "";
     cells.push(
       <span
-        key={d}
+        key={n}
         className={`cal-d ${kind}`}
-        style={{ "--i": d } as React.CSSProperties}
-        aria-label={kind ? `${d}, ${kind === "wed" ? W.marriage.name : W.engagement.name}` : undefined}
+        style={{ "--i": n } as React.CSSProperties}
+        aria-label={kind ? `${n}, ${kind === "hi" ? main.name : other.name}` : undefined}
       >
-        {d}
+        {n}
       </span>
     );
   }
 
   return (
     <div className="cal" aria-label="Calendar">
-      <p className="cal-month">{monthName(wed)} {wed.y}</p>
+      <p className="cal-month">{monthName(hi)} {hi.y}</p>
       <div className="cal-grid">
         {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((h) => <span key={h} className="cal-h">{h}</span>)}
         {cells}
       </div>
       <ul className="cal-key">
-        <li><i className="key wed" />{W.marriage.name}, {weekday(wed)} {wed.d}</li>
-        {engHere && <li><i className="key eng" />{W.engagement.name}, {weekday(eng)} {eng.d}</li>}
+        <li><i className="key hi" />{main.name}, {weekday(hi)} {hi.d}</li>
+        {loHere && <li><i className="key lo" />{other.name}, {weekday(lo)} {lo.d}</li>}
       </ul>
     </div>
   );

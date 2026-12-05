@@ -13,10 +13,10 @@ function partsUntil(target: number): Parts {
   return { days: String(Math.floor(s / 86400)), hours: pad2(Math.floor(s / 3600) % 24), mins: pad2(Math.floor(s / 60) % 60), secs: pad2(s % 60) };
 }
 
-/** Live countdown. Each number slides in fresh when it changes (keyed by value). */
+/** Live countdown to the engagement. Each number slides in fresh when it changes (keyed by value). */
 export default function Countdown() {
-  const wed = parseWall(W.marriage.date);
-  const target = instant(wed, W.utcOffset);
+  const eng = parseWall(W.engagement.date);
+  const target = instant(eng, W.utcOffset);
   const [parts, setParts] = useState<Parts | "loading">("loading");
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function Countdown() {
 
   if (parts === null) {
     const sameDay = Date.now() - target < 12 * 3600000;
-    return <p className="timer-done">{sameDay ? "Today is the day!" : `Married on ${longDate(wed)}. Thank you for your blessings.`}</p>;
+    return <p className="timer-done">{sameDay ? "Today is the day!" : `Engaged on ${longDate(eng)}. Thank you for your blessings.`}</p>;
   }
 
   const p = parts === "loading" ? { days: "–", hours: "–", mins: "–", secs: "–" } : parts;

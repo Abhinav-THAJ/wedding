@@ -1,14 +1,30 @@
-import { wedding as W } from "@/lib/wedding";
+import { wedding as W, parentsLine, type WeddingEvent } from "@/lib/wedding";
 import { asset, longDate, parseWall, time12, weekday } from "@/lib/dates";
 import Petals from "./Petals";
 import ScriptName from "./ScriptName";
-import EngagementLine from "./EngagementLine";
+import { Icon } from "./Ornaments";
+
+const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
+
+function EventBox({ ev, icon, highlight, delay }: { ev: WeddingEvent; icon: string; highlight?: boolean; delay: number }) {
+  const w = parseWall(ev.date);
+  return (
+    <div className={`evbox a-frame${highlight ? " hi" : ""}`} style={d(delay)}>
+      <Icon id={icon} className="ev-icon" />
+      <p className="ev-name">{ev.name}</p>
+      <p className="ev-date">{longDate(w)}</p>
+      <p className="ev-day">{weekday(w)}, {time12(w)}</p>
+      <p className="ev-venue">{ev.venue}, {ev.place}</p>
+    </div>
+  );
+}
 
 // The printed card. Everything here animates on load with CSS alone (see "Hero entrance" in globals.css),
-// in this order: roses bloom, verse, hosts, invitation, names written one after the other,
-// bride's parents, date box frame, the couple walking in, engagement line, best wishes.
+// in this order: roses bloom, verse, invitation, groom's parents, names written one after the other,
+// bride's parents, the engagement box (highlighted), the wedding box, the couple walking in, best wishes.
 export default function Hero() {
-  const wed = parseWall(W.marriage.date);
+  const A = W.first;
+  const B = W.second;
   return (
     <header className="hero">
       <Petals />
@@ -17,46 +33,42 @@ export default function Hero() {
       <img className="fl fl-bl" src={asset("/assets/floral-bl.webp")} alt="" width={480} height={424} />
 
       <div className="hero-text">
-        <p className="verse a-blur" style={{ "--d": "0.5s" } as React.CSSProperties}>
+        <p className="verse a-blur" style={d(0.5)}>
           <span>{W.verse}</span>
-          <span className="verse-ref">– {W.verseRef}</span>
+          <span className="verse-ref">– {W.verseRef} –</span>
         </p>
-        <p className="hosts a-track" style={{ "--d": "0.9s" } as React.CSSProperties}>{W.hosts}</p>
-        <p className="hosts-home a-up" style={{ "--d": "1.15s" } as React.CSSProperties}>{W.hostsHome}</p>
-        <p className="invite a-up" style={{ "--d": "1.35s" } as React.CSSProperties}>{W.invite}</p>
+        <p className="invite a-up" style={d(0.95)}>{W.invite}</p>
+
+        <p className="parents a-up" style={d(1.3)}>
+          {parentsLine(A)}
+          <br />
+          <span className="home">{A.home}</span>
+        </p>
 
         <h1 className="names">
-          <ScriptName name={W.firstFull} className="nm" delay={1.7} />
-          <span className="with a-pop" style={{ "--d": "3.05s" } as React.CSSProperties}>with</span>
-          <ScriptName name={W.secondFull} className="nm" delay={3.25} />
+          <ScriptName name={A.full} className="nm" delay={1.65} />
+          <span className="with a-pop" style={d(3.0)}>with</span>
+          <ScriptName name={B.full} className="nm" delay={3.2} />
         </h1>
 
-        <p className="second-parents a-up" style={{ "--d": "4.5s" } as React.CSSProperties}>
-          {W.secondParents}
+        <p className="parents a-up" style={d(4.45)}>
+          {parentsLine(B)}
           <br />
-          {W.secondHome}
+          <span className="home">{B.home}</span>
         </p>
       </div>
 
       <div className="hero-foot">
         <div className="hero-left">
-          <div className="datebox a-frame" style={{ "--d": "4.8s" } as React.CSSProperties}>
-            <p className="datebox-date">
-              <span>{longDate(wed)}</span>
-              <span className="bar"> | </span>
-              <span>{weekday(wed)}</span>
-            </p>
-            <p className="datebox-time">Time: {time12(wed)}</p>
-            <p className="datebox-venue">{W.marriage.venue}, {W.marriage.place}</p>
-          </div>
-          <EngagementLine />
-          <p className="wishes a-up" style={{ "--d": "5.6s" } as React.CSSProperties}>
+          <EventBox ev={W.engagement} icon="rings" highlight delay={4.8} />
+          <EventBox ev={W.wedding} icon="church" delay={5.15} />
+          <p className="wishes a-up" style={d(5.7)}>
             With best wishes from {W.bestWishes}
           </p>
         </div>
         <img
           className="couple a-walk"
-          style={{ "--d": "4.7s" } as React.CSSProperties}
+          style={d(4.7)}
           src={asset("/assets/couple.webp")}
           alt="Illustration of the bride and groom walking hand in hand"
           width={386}
@@ -64,7 +76,7 @@ export default function Hero() {
         />
       </div>
 
-      <a className="scroll-cue a-up" style={{ "--d": "6s" } as React.CSSProperties} href="#countdown" aria-label="Scroll to the details">
+      <a className="scroll-cue a-up" style={d(6.1)} href="#countdown" aria-label="Scroll to the details">
         <span />
       </a>
     </header>

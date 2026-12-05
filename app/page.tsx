@@ -1,6 +1,6 @@
 import Ornaments from "@/components/Ornaments";
 import Hero from "@/components/Hero";
-import { Engagement, Footer, Marriage, SaveTheDate } from "@/components/Sections";
+import { Engagement, Footer, SaveTheDate, Wedding } from "@/components/Sections";
 import Rsvp from "@/components/Rsvp";
 import MusicButton from "@/components/MusicButton";
 
@@ -11,8 +11,8 @@ export default function Page() {
       <main className="card">
         <Hero />
         <SaveTheDate />
-        <Marriage />
         <Engagement />
+        <Wedding />
         <Rsvp />
         <Footer />
       </main>

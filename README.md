@@ -1,12 +1,12 @@
-# Vibina & Jose: wedding invitation website
+# Jose & Vibina: wedding invitation website
 
-Online invitation for the marriage of Vibina Vincent with Jose Varghese: Sunday 17 January 2027, 3:00 pm, St. Xavier's Church, South Thanissery, Mala. The engagement is on 13 January 2027 at St. Mary's Forane Church, Koratty.
+Online invitation for the wedding of Jose Varghese with Vibina Vincent. The engagement, which the site highlights, is on Wednesday 13 January 2027 at St. Mary's Forane Church, Koratty; the wedding is on Sunday 17 January 2027 at St. Xavier's Church, South Thanissery, Mala.
 
 Built with Next.js and exported as a static site. The page opens straight onto the card (ivory, cream roses, the couple illustration) and the names write themselves in, then:
 
-- Save the date: live countdown and a January 2027 calendar with both days marked
-- The marriage: both families, the date, venue, Directions, Add to calendar (Google, plus an .ics file for iPhone and Outlook) and a map
-- The engagement, with directions
+- Save the date: live countdown to the engagement and a January 2027 calendar with both days marked
+- The engagement: both families, the date, venue, Directions, Add to calendar (Google, plus an .ics file for iPhone and Outlook) and a map
+- The wedding, with directions
 - Confirm attendance: replies sent on WhatsApp (shown once a number is set)
 
 ## Changing details
