@@ -67,7 +67,7 @@ export const wedding = {
 
   // Optional background music: put an mp3 in public/assets/ and write e.g. "/assets/music.mp3".
   // A music button appears; it only plays when a guest taps it.
-  music: ""
+  music: "/assets/music.mp3"
 };
 
 export type Wedding = typeof wedding;

@@ -577,9 +577,18 @@ html:not(.landed) .hero .names .write { visibility: hidden; }
 .foot-phone a { color: var(--green); font-weight: 700; white-space: nowrap; }
 
 /* music button */
-.music { position: fixed; z-index: 20; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: var(--green); color: var(--gold-hi); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / .3); animation: pop .7s var(--ease) 6s both; }
+.music { position: fixed; z-index: 20; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: var(--green); color: var(--gold-hi); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / .3); animation: pop .7s var(--ease) 1s both; }
 .music svg { width: 22px; height: 22px; }
 .music.on svg { animation: spin 4s linear infinite; }
+.music-hint {
+  position: fixed; z-index: 20; right: 72px; bottom: 25px;
+  padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gold);
+  background: rgb(255 252 245 / .95); color: var(--green);
+  font: italic 600 16px/1.2 var(--serif); cursor: pointer;
+  box-shadow: 0 6px 16px rgb(0 0 0 / .18);
+  animation: fadeIn .6s ease 1.2s both, hintPulse 2.4s ease-in-out 2s infinite;
+}
+@keyframes hintPulse { 50% { transform: translateX(-4px); } }
 @keyframes spin { to { rotate: 360deg; } }
 
 @media (max-width: 480px) {
