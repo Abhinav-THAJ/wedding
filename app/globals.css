@@ -57,9 +57,12 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* ═════════════ Script names that write themselves ═════════════ */
+/* Great Vibes' capitals (V, J) swing far outside the letters' box, and both the writing mask and the
+   gold-foil text fill only paint inside an element's box, so names get roomy padding, cancelled by
+   equal negative margins so the layout doesn't move. */
 .write {
   display: inline-block;
-  padding: .1em .32em .16em; margin: -.1em -.32em -.16em;
+  padding: .3em .75em .5em; margin: -.3em -.75em -.5em;
   -webkit-mask-image: linear-gradient(90deg, #000 40%, #0000 60%); mask-image: linear-gradient(90deg, #000 40%, #0000 60%);
   -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
@@ -68,7 +71,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .write .word {
   display: inline-block;
-  padding: 0 .22em; margin: 0 -.22em;
+  padding: .25em .6em .45em; margin: -.25em -.6em -.45em;
   /* green ink with a gold foil glint that sweeps across now and then */
   background: linear-gradient(100deg, var(--green) 0 42%, #d9bc7c 49%, #f3e2b3 50%, #d9bc7c 51%, var(--green) 58% 100%);
   background-size: 320% 100%;
@@ -76,7 +79,7 @@ img { display: block; max-width: 100%; height: auto; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: glint 9s ease-in-out calc(var(--d, .3s) + 1.25s) infinite;
 }
-.write .word + .word { margin-left: .06em; }
+.write .word + .word { margin-left: -.32em; } /* keeps the old gap between first and last name */
 @keyframes write {
   from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
   to { -webkit-mask-position: 0 0; mask-position: 0 0; }
@@ -199,16 +202,16 @@ html:not(.landed) .petals { visibility: hidden; }
   display: flex; align-items: baseline; white-space: nowrap;
   font: 400 56px/1.05 var(--script);
 }
-.in-name { display: inline-block; padding: .1em .32em .16em; transform-origin: 0 0; } /* same box as .write */
-.in-amp { display: inline-block; font-size: .5em; padding: 0 .1em; transition: opacity .45s ease; }
+.in-name { display: inline-block; padding: .3em .75em .5em; margin: -.3em -.75em -.5em; transform-origin: 0 0; } /* same box as .write */
+.in-amp { display: inline-block; font-size: .5em; padding: 0 .75em; transition: opacity .45s ease; }
 .in-ink { display: inline-block; opacity: 0; }
 .in-word { /* same as .write .word */
-  display: inline-block; padding: 0 .22em; margin: 0 -.22em;
+  display: inline-block; padding: .25em .6em .45em; margin: -.25em -.6em -.45em;
   background: linear-gradient(100deg, var(--green) 0 42%, #d9bc7c 49%, #f3e2b3 50%, #d9bc7c 51%, var(--green) 58% 100%);
   background-size: 320% 100%; background-position: 100% 0;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.in-word + .in-word { margin-left: .06em; }
+.in-word + .in-word { margin-left: -.32em; }
 .in-amp .in-ink { color: var(--gold-lo); }
 .intro-names.open .in-name:first-child .in-ink { animation: inL 1.3s var(--ease) 1.1s forwards; }
 .intro-names.open .in-name:last-child .in-ink { animation: inR 1.3s var(--ease) 1.25s forwards; }
