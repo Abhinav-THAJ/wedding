@@ -1,54 +1,69 @@
 /*
   ─────────────────────────────────────────────────────────────
-  EDIT THIS FILE to make the invitation yours.
+  EDIT THIS FILE to change anything on the invitation.
   Everything on the page is filled in from these values.
+  Dates are "YYYY-MM-DDTHH:MM" in India time (24-hour clock).
   ─────────────────────────────────────────────────────────────
 */
 window.WEDDING = {
   // The couple
-  partnerOne: "Isla",
-  partnerTwo: "Rohan",
-  hostsLine: "Together with their families",
+  partnerOne: "Vibina",
+  partnerOneFull: "Vibina Vincent",
+  partnerTwo: "Jose",
+  partnerTwoFull: "Jose Varghese",
 
-  // Date & time of the ceremony, in the venue's local time: "YYYY-MM-DDTHH:MM"
-  date: "2027-02-13T16:00",
-  durationHours: 8,                 // used for the calendar invite
-  timezone: "",                     // optional, e.g. "Asia/Kolkata" or "Europe/London"
+  // Opening verse
+  verse: "The Lord has done great things for us, and we are filled with joy.",
+  verseRef: "Psalm 126:3",
 
-  // Venue
-  venueName: "Larkspur House",
-  venueAddress: "12 Old Mill Road, Riverton",
-  mapsLink: "https://maps.google.com/?q=12+Old+Mill+Road+Riverton",
+  // Hosts (bride's parents) and the invitation wording
+  hosts: "Mr. Vincent V A & Mrs. Bindu Vincent",
+  hostsHome: "Veliyath House, West Angadi, Koratty",
+  invite: "We cordially invite your esteemed presence & blessings, with family, on the auspicious occasion of the engagement of our daughter",
+  partnerTwoParents: "Son of Mr. P T Varghese & Mrs. Moly Varghese, Potteparambil House, South Thanissery",
 
-  // Schedule for the day, in order
-  schedule: [
-    { time: "4:00 PM", title: "Ceremony", detail: "On the garden terrace. Please be seated by 3:45." },
-    { time: "5:00 PM", title: "Drinks & photographs", detail: "Lemonade, something stronger, and the rose garden." },
-    { time: "7:00 PM", title: "Dinner", detail: "A long-table supper in the orangery." },
-    { time: "9:00 PM", title: "Dancing", detail: "Until the band gives up, or we do." }
+  timezone: "Asia/Kolkata",
+
+  // The celebrations, in order. The countdown points at the next one.
+  events: [
+    {
+      name: "Engagement",
+      date: "2027-01-13T12:00",
+      durationHours: 3,
+      venue: "St. Mary's Forane Church",
+      place: "Koratty",
+      maps: "https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Koratty",
+      // optional second stop for the same event
+      after: {
+        name: "Reception",
+        venue: "Queen Mary Parish Hall",
+        place: "Koratty",
+        maps: "https://www.google.com/maps/search/?api=1&query=Queen+Mary+Parish+Hall+Koratty"
+      }
+    },
+    {
+      name: "Marriage",
+      date: "2027-01-17T15:00",
+      durationHours: 3,
+      note: "Will, Deo volente, be solemnised at",
+      venue: "St. Xavier's Church",
+      place: "South Thanissery, Mala",
+      maps: "https://www.google.com/maps/search/?api=1&query=St.+Xavier%27s+Church+South+Thanissery+Mala"
+    }
   ],
 
-  // A few sentences about you two
-  story:
-    "We met in a crowded bookshop on a rainy Tuesday, both reaching for the last copy of the same novel. " +
-    "Rohan let Isla have it. She lent it back a week later, with a note tucked inside. " +
-    "Eight years, two cities and one very patient cat later, we'd love you there when we say yes.",
+  quote: "When you love and laugh abundantly, you live a beautiful life.",
 
-  // Practical notes for guests (add or remove lines freely)
-  notes: [
-    { title: "Dress code", text: "Garden formal. The ceremony is on grass, so leave the stilettos at home." },
-    { title: "Staying over", text: "Rooms are held at The Riverton Inn under our names until 10 January." },
-    { title: "Gifts", text: "Your company is the gift. If you'd like to give something more, a card is perfect." }
-  ],
+  bestWishes: "Iveena Vincent & Naveena Vincent",
+  sharingHappiness: "Friends & Family",
 
-  // RSVP — replies are sent to you by WhatsApp and/or email.
-  // whatsapp: full number with country code, digits only, e.g. "919876543210"
+  // Contact shown on the card; RSVPs go to this WhatsApp number
+  contactName: "Vincent V A",
+  phone: "+91 93875 23639",
+  whatsapp: "919387523639",
+
   rsvp: {
-    replyBy: "2027-01-10",
-    maxGuests: 4,
-    whatsapp: "",
-    email: ""
-  },
-
-  hashtag: "#IslaAndRohan"
+    enabled: true,
+    maxGuests: 8
+  }
 };

@@ -1,12 +1,12 @@
-# Wedding invitation website
+# Vibina & Jose: invitation website
 
-A one-page wedding invitation: guests tap a wax seal, the envelope opens, and the card becomes the page. It covers the date, schedule, venue (Maps + Google Calendar), your story, notes for guests and an RSVP form.
+Online invitation for the engagement (13 January 2027, St. Mary's Forane Church, Koratty) and marriage (17 January 2027, St. Xavier's Church, South Thanissery, Mala) of Vibina Vincent and Jose Varghese.
 
-## Make it yours
+Guests tap the gold seal, the envelope opens, and the card becomes the page: the blessing, both families, each celebration with directions and an "Add to calendar" link, and an RSVP form that sends the reply on WhatsApp.
 
-Edit **`config.js`** only. Names, date, venue, schedule, story, notes and RSVP settings all live there.
+## Changing details
 
-For RSVPs, set `rsvp.whatsapp` (country code + number, digits only, e.g. `919876543210`) and/or `rsvp.email`. Guests then get a "Send on WhatsApp" / "Send by email" button with their reply already written.
+Edit **`config.js`** only. Names, wording, events, venues, map links, the contact number and the WhatsApp number for RSVPs all live there. Set `rsvp.enabled` to `false` to hide the RSVP form.
 
 ## Preview locally
 
