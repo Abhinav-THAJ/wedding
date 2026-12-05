@@ -32,14 +32,15 @@ export const wedding = {
   timezone: "Asia/Kolkata",
   utcOffset: "+05:30",
 
-  // The highlighted event: the countdown, calendar, map and "Add to calendar" are for this one.
+  // The main event (this card is from the side hosting the engagement): countdown, calendar, map and
+  // "Add to calendar" are all for this one. The wedding below is only mentioned briefly.
   engagement: {
     name: "Engagement",
     date: "2027-01-13T12:00",
     durationHours: 2,
     venue: "St. Mary's Forane Church",
     place: "Koratty",
-    maps: "https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Koratty",
+    maps: "https://maps.app.goo.gl/XKrrrqdnWEvUsp1dA", // the location the family shared
     mapEmbedQuery: "St. Mary's Forane Church, Koratty, Kerala"
   },
 

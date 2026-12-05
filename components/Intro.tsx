@@ -6,7 +6,7 @@ import { asset } from "@/lib/dates";
 
 /*
   The opening: a church front draws itself in gold, its doors swing open, light pours out and
-  the names appear side by side in the doorway. Then the church fades and the names glide apart,
+  the full names appear side by side in the doorway. Then the church fades and the names glide apart,
   the bride's up and the groom's down, landing exactly on the names of the card (see Hero),
   which then plays the rest of itself in. A tap, key or wheel skips straight to the card.
 
@@ -16,6 +16,17 @@ import { asset } from "@/lib/dates";
 const OPEN_AT = 1750;  // ms after navigation: the gold outlines have drawn in
 const FLY_AT = 2600;   // ms after the doors start opening
 const FLY_FOR = 1500;  // ms the names take to reach the card
+
+/** Built like ScriptName (same paddings), so its box maps exactly onto the card's name. */
+function InName({ name }: { name: string }) {
+  return (
+    <span className="in-name">
+      <span className="in-ink">
+        {name.split(/\s+/).map((w, i) => <span key={i} className="in-word">{w}</span>)}
+      </span>
+    </span>
+  );
+}
 
 export default function Intro() {
   const ov = useRef<HTMLDivElement>(null);
@@ -36,9 +47,8 @@ export default function Intro() {
     let done = false;
     const sleep = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
 
-    // The card's own name words, which the intro names fly onto: [bride's first name, groom's first name]
-    const targets = () =>
-      Array.from(document.querySelectorAll<HTMLElement>(".hero .names > .write")).map((w) => w.querySelector<HTMLElement>(".word"));
+    // The card's own names, which the intro names fly onto: [first full name, second full name]
+    const targets = () => Array.from(document.querySelectorAll<HTMLElement>(".hero .names > .write"));
 
     // Same font size as the card's names (so the flight is mostly a glide), smaller only if the row would not fit.
     const fit = () => {
@@ -161,9 +171,9 @@ export default function Intro() {
 
       <div className="intro-names" ref={names} aria-hidden="true">
         <div className="in-row">
-          <span className="in-name"><span className="in-ink">{W.first.name}</span></span>
+          <InName name={W.first.full} />
           <span className="in-amp"><span className="in-ink">&amp;</span></span>
-          <span className="in-name"><span className="in-ink">{W.second.name}</span></span>
+          <InName name={W.second.full} />
         </div>
       </div>
     </>

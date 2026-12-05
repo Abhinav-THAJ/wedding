@@ -21,8 +21,8 @@ function EventBox({ ev, icon, highlight, delay }: { ev: WeddingEvent; icon: stri
 
 // The printed card. It animates with CSS alone (see "Hero entrance" in globals.css). The church intro
 // (Intro.tsx) holds it paused until the names have flown onto it, so the times below count from then:
-// names (surnames write in), "with", roses bloom, verse, invitation, both families,
-// the engagement box (highlighted), the wedding box, the couple walking in, best wishes.
+// names, "with", roses bloom, verse, invitation, both families (each above its name),
+// the engagement box, a one-line mention of the wedding, the couple walking in, best wishes.
 export default function Hero() {
   const A = W.first;
   const B = W.second;
@@ -49,20 +49,23 @@ export default function Hero() {
         <h1 className="names">
           <ScriptName name={A.full} className="nm" delay={0.05} />
           <span className="with a-pop" style={d(0.3)}>with</span>
+          <span className="parents a-up" style={d(1.45)}>
+            {parentsLine(B)}
+            <br />
+            <span className="home">{B.home}</span>
+          </span>
           <ScriptName name={B.full} className="nm" delay={0.4} />
         </h1>
-
-        <p className="parents a-up" style={d(1.45)}>
-          {parentsLine(B)}
-          <br />
-          <span className="home">{B.home}</span>
-        </p>
       </div>
 
       <div className="hero-foot">
         <div className="hero-left">
           <EventBox ev={W.engagement} icon="rings" highlight delay={1.9} />
-          <EventBox ev={W.wedding} icon="church" delay={2.2} />
+          <p className="ev-also a-up" style={d(2.25)}>
+            {W.wedding.name} on {longDate(parseWall(W.wedding.date))}
+            <br />
+            {W.wedding.venue}, {W.wedding.place}
+          </p>
           <p className="wishes a-up" style={d(2.7)}>
             With best wishes from {W.bestWishes}
           </p>

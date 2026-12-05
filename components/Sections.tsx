@@ -80,26 +80,11 @@ export function Engagement() {
       <Reveal className="map-wrap">
         <MapEmbed query={E.mapEmbedQuery} title={`Map to ${E.venue}`} />
       </Reveal>
-    </section>
-  );
-}
 
-export function Wedding() {
-  const M = W.wedding;
-  const wed = parseWall(M.date);
-  return (
-    <section className="panel slim" id="wedding" aria-labelledby="wedTitle">
-      <Reveal className="panel-in">
-        <PanelCorners />
-        <Icon id="church" className="slim-icon draw" />
-        <p className="pre">Followed by the</p>
-        <h2 className="title small" id="wedTitle">{M.name}</h2>
-        <p className="slim-date">{weekday(wed)}, {longDate(wed)}</p>
-        <p className="slim-time">at {time12(wed)}</p>
-        <p className="slim-venue">{M.venue}, {M.place}</p>
-        <div className="actions">
-          <a className="btn light" href={M.maps} target="_blank" rel="noopener"><Icon id="pin" />Directions</a>
-        </div>
+      <Reveal className="also-wrap">
+        <p className="also">
+          Followed by the {W.wedding.name.toLowerCase()} on {weekday(parseWall(W.wedding.date))}, {longDate(parseWall(W.wedding.date))} at {W.wedding.venue}, {W.wedding.place}
+        </p>
       </Reveal>
     </section>
   );
