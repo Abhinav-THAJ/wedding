@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding invitation</title>
+  <meta name="description" content="You're invited to our wedding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Reusable gold sprig ornament -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 120 24">
+      <path d="M4 12 H116" stroke="currentColor" stroke-width="1" fill="none"/>
+      <g fill="currentColor">
+        <path d="M60 12c-6-8-14-9-18-8 4 2 9 7 18 8z"/>
+        <path d="M60 12c6-8 14-9 18-8-4 2-9 7-18 8z"/>
+        <path d="M60 12c-6 8-14 9-18 8 4-2 9-7 18-8z"/>
+        <path d="M60 12c6 8 14 9 18 8-4-2-9-7-18-8z"/>
+        <circle cx="60" cy="12" r="2.4"/>
+        <circle cx="30" cy="12" r="1.4"/><circle cx="90" cy="12" r="1.4"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Envelope intro -->
+  <div class="intro" id="intro">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter" aria-hidden="true">
+        <span class="letter-names" id="letterNames"></span>
+        <svg class="orn"><use href="#sprig"/></svg>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap"></div>
+      <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+        <span id="sealInitials"></span>
+      </button>
+    </div>
+    <p class="intro-hint" id="introHint">Tap the seal to open your invitation</p>
+  </div>
+
+  <main class="page" id="page">
+    <article class="card">
+
+      <header class="hero">
+        <p class="hosts" id="hosts"></p>
+        <h1 class="names">
+          <span id="nameOne"></span>
+          <span class="amp" aria-hidden="true">&amp;</span><span class="sr">and</span>
+          <span id="nameTwo"></span>
+        </h1>
+        <p class="request">request the pleasure of your company<br>at the celebration of their marriage</p>
+        <svg class="orn"><use href="#sprig"/></svg>
+        <p class="when"><span id="dateLong"></span><br><span id="timeLong"></span></p>
+        <p class="where"><span id="venueName"></span><br><span id="venueAddress"></span></p>
+        <p class="countdown" id="countdown"></p>
+      </header>
+
+      <nav class="links" aria-label="Sections">
+        <a href="#day">The day</a><a href="#where">Getting there</a><a href="#story">Our story</a><a href="#notes">Good to know</a><a href="#rsvp">Reply</a>
+      </nav>
+
+      <section id="day" class="sec">
+        <h2>The day</h2>
+        <ol class="schedule" id="schedule"></ol>
+      </section>
+
+      <svg class="orn"><use href="#sprig"/></svg>
+
+      <section id="where" class="sec">
+        <h2>Getting there</h2>
+        <p class="venue-big" id="venueName2"></p>
+        <p id="venueAddress2"></p>
+        <div class="actions">
+          <a class="btn" id="mapsBtn" target="_blank" rel="noopener">Open in Maps</a>
+          <a class="btn ghost" id="calBtn" target="_blank" rel="noopener">Add to Google Calendar</a>
+        </div>
+      </section>
+
+      <svg class="orn"><use href="#sprig"/></svg>
+
+      <section id="story" class="sec">
+        <h2>Our story</h2>
+        <p class="story" id="storyText"></p>
+      </section>
+
+      <svg class="orn"><use href="#sprig"/></svg>
+
+      <section id="notes" class="sec">
+        <h2>Good to know</h2>
+        <dl class="notes" id="notesList"></dl>
+      </section>
+
+      <svg class="orn"><use href="#sprig"/></svg>
+
+      <section id="rsvp" class="sec">
+        <h2>Kindly reply</h2>
+        <p class="muted" id="replyBy"></p>
+
+        <form class="form" id="rsvpForm" novalidate>
+          <label for="fName">Your name</label>
+          <input id="fName" name="name" autocomplete="name" required>
+          <p class="err" id="nameErr" hidden>Add your name so we know who's replying.</p>
+
+          <fieldset>
+            <legend>Will you join us?</legend>
+            <label class="choice"><input type="radio" name="attending" value="yes" checked> Joyfully accepts</label>
+            <label class="choice"><input type="radio" name="attending" value="no"> Regretfully declines</label>
+          </fieldset>
+
+          <div id="guestsRow">
+            <label for="fGuests">Number of guests, including you</label>
+            <select id="fGuests" name="guests"></select>
+          </div>
+
+          <label for="fDiet">Dietary needs <span class="muted">(optional)</span></label>
+          <input id="fDiet" name="diet">
+
+          <label for="fMsg">A note for the couple <span class="muted">(optional)</span></label>
+          <textarea id="fMsg" name="message" rows="3"></textarea>
+
+          <button class="btn" type="submit">Prepare my reply</button>
+        </form>
+
+        <div class="reply" id="reply" hidden>
+          <p class="reply-head" id="replyHead"></p>
+          <pre class="reply-text" id="replyText"></pre>
+          <div class="actions" id="replyActions"></div>
+          <p class="muted" id="replyNote"></p>
+          <button class="link-btn" type="button" id="editReply">Change my reply</button>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <svg class="orn"><use href="#sprig"/></svg>
+        <p class="foot-names" id="footNames"></p>
+        <p class="muted" id="hashtag"></p>
+      </footer>
+    </article>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
