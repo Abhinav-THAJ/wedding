@@ -5,6 +5,7 @@ import Rsvp from "@/components/Rsvp";
 import MusicButton from "@/components/MusicButton";
 import AutoScroll from "@/components/AutoScroll";
 import Intro from "@/components/Intro";
+import ChatButton from "@/components/ChatButton";
 
 export default function Page() {
   return (
@@ -18,6 +19,7 @@ export default function Page() {
         <Rsvp />
         <Footer />
       </main>
+      <ChatButton />
       <MusicButton />
       <AutoScroll />
     </>

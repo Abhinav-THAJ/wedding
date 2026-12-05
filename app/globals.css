@@ -598,6 +598,23 @@ html:not(.landed) .hero .names .write { visibility: hidden; }
   animation: fadeIn .6s ease 1.2s both, hintPulse 2.4s ease-in-out 2s infinite;
 }
 @keyframes hintPulse { 50% { transform: translateX(-4px); } }
+
+/* WhatsApp chat, bottom-left: same green and gold as the music button */
+.chat {
+  position: fixed; z-index: 20; left: 16px; bottom: 16px; height: 48px;
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 13px;
+  border-radius: 999px; border: 1px solid var(--gold); background: var(--green); color: var(--gold-hi);
+  font: 600 14px/1 var(--caps); letter-spacing: .08em; text-decoration: none;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .3);
+  animation: pop .7s var(--ease) 1.2s both;
+}
+.chat svg { width: 22px; height: 22px; flex: none; }
+.chat::after { /* a soft gold ring that breathes now and then */
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--gold-hi);
+  animation: chatRing 3.2s ease-out 3s infinite; pointer-events: none;
+}
+@keyframes chatRing { from { opacity: .8; transform: scale(1); } 60%, to { opacity: 0; transform: scale(1.18, 1.35); } }
+.chat:hover { background: var(--gold-lo); color: #fff8ea; }
 @keyframes spin { to { rotate: 360deg; } }
 
 @media (max-width: 480px) {

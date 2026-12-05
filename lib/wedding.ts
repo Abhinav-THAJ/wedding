@@ -62,6 +62,10 @@ export const wedding = {
   whatsappName: "the family",
   maxGuests: 8,
 
+  // WhatsApp chat button (bottom-left corner): number with country code, digits only. Leave empty to hide it.
+  chat: "917510298035",
+  chatMessage: "Hello! I'm writing about Vibina & Jose's engagement.",
+
   // Optional phone number shown at the bottom, e.g. "+91 98765 43210"
   phone: "",
 
