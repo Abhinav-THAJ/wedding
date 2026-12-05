@@ -80,22 +80,30 @@ export function Engagement() {
       <Reveal className="map-wrap">
         <MapEmbed query={E.mapEmbedQuery} title={`Map to ${E.venue}`} />
       </Reveal>
-
-      <Reveal className="also-wrap">
-        <p className="also">
-          Followed by the {W.wedding.name.toLowerCase()} on {weekday(parseWall(W.wedding.date))}, {longDate(parseWall(W.wedding.date))} at {W.wedding.venue}, {W.wedding.place}
-        </p>
-      </Reveal>
     </section>
   );
 }
 
 export function Footer() {
   const eng = parseWall(W.engagement.date);
+  const M = W.wedding;
+  const wed = parseWall(M.date);
   return (
     <footer className="foot">
       <img className="fl fl-foot-l" src={asset("/assets/floral-bl.webp")} alt="" width={480} height={424} loading="lazy" />
       <img className="fl fl-foot-r" src={asset("/assets/floral-bl.webp")} alt="" width={480} height={424} loading="lazy" />
+      {/* The wedding, mentioned briefly: this invitation is mainly for the engagement */}
+      <Reveal className="foot-wed">
+        <Icon id="church" className="foot-wed-icon draw" />
+        <p className="foot-wed-pre">Followed by the</p>
+        <p className="foot-wed-name">{M.name}</p>
+        <p className="foot-wed-date">{weekday(wed)}, {longDate(wed)}, {time12(wed)}</p>
+        <p className="foot-wed-venue">
+          {M.venue}, {M.place}
+          {" · "}
+          <a href={M.maps} target="_blank" rel="noopener">Directions</a>
+        </p>
+      </Reveal>
       <Reveal className="foot-text">
         <Icon id="flourish" className="flourish draw" />
         <p className="foot-pre">With best wishes from</p>
