@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const SPEED = 32;          // pixels per second: a slow, readable glide
 const START_AFTER = 6500;  // ms: without the church intro, let the card play in first
-const AFTER_INTRO = 3800;  // ms after the names land on the card: let its details arrive first
+const AFTER_INTRO = 2600;  // ms after the names land on the card: let its details arrive first
 const RESUME_AFTER = 2300; // ms after the guest lets go
 
 /**

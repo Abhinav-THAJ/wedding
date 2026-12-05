@@ -110,9 +110,12 @@ img { display: block; max-width: 100%; height: auto; }
    Reduced motion: no opening at all. Without JavaScript: see the <noscript> style in app/layout.tsx. */
 .landed .intro-ov, .landed .intro-names { display: none; }
 @media (prefers-reduced-motion: reduce) { .intro-ov, .intro-names { display: none; } }
-/* hold the card still (and hidden) behind the church until the names land on it */
-html:not(.landed) .hero, html:not(.landed) .hero *, html:not(.landed) .hero *::before, html:not(.landed) .hero *::after { animation-play-state: paused !important; }
-html:not(.landed) .petals { visibility: hidden; }
+/* hold the card still (and hidden) behind the church until the names start gliding onto it ("opening"),
+   and keep the card's own names hidden until the gliding names land on them ("landed") */
+html:not(.landed):not(.opening) .hero, html:not(.landed):not(.opening) .hero *,
+html:not(.landed):not(.opening) .hero *::before, html:not(.landed):not(.opening) .hero *::after { animation-play-state: paused !important; }
+html:not(.landed):not(.opening) .petals { visibility: hidden; }
+html:not(.landed) .hero .names .write { visibility: hidden; }
 
 .intro-ov {
   position: fixed; inset: 0; z-index: 50; overflow: hidden;
@@ -236,9 +239,9 @@ html:not(.landed) .petals { visibility: hidden; }
   bottom: 0; left: -14px; width: clamp(210px, 58vw, 340px); transform-origin: 0 100%;
   -webkit-mask-image: linear-gradient(#0000, #000 30%, #000 70%, #0000); mask-image: linear-gradient(#0000, #000 30%, #000 70%, #0000);
 }
-.hero .fl-tl { animation: bloomL 1.6s var(--ease) .3s both, sway 8s ease-in-out 2s infinite; }
-.hero .fl-tr { animation: bloomR 1.6s var(--ease) .45s both, swayR 9s ease-in-out 2.2s infinite; }
-.hero .fl-bl { animation: bloomB 1.8s var(--ease) 2s both, sway 10s ease-in-out 3.9s infinite; }
+.hero .fl-tl { animation: bloomL 1.6s var(--ease) .1s both, sway 8s ease-in-out 1.8s infinite; }
+.hero .fl-tr { animation: bloomR 1.6s var(--ease) .25s both, swayR 9s ease-in-out 2s infinite; }
+.hero .fl-bl { animation: bloomB 1.8s var(--ease) 1.4s both, sway 10s ease-in-out 3.3s infinite; }
 @keyframes bloomL { from { opacity: 0; transform: scale(.55) rotate(-10deg); filter: blur(6px); } }
 @keyframes bloomR { from { opacity: 0; transform: scale(.55) rotate(10deg); filter: blur(6px); } }
 @keyframes bloomB { from { opacity: 0; transform: scale(.6) rotate(8deg); filter: blur(6px); } }
@@ -273,7 +276,27 @@ html:not(.landed) .petals { visibility: hidden; }
   font: 400 clamp(52px, 13.5vw, 82px)/1.05 var(--script);
   display: flex; flex-direction: column; align-items: center;
 }
-.names .with { font-size: .46em; line-height: 1.1; color: var(--gold-lo); }
+.names { position: relative; }
+/* "with" between gold lines, like the leaf sprigs on the printed card */
+.names .with { display: inline-flex; align-items: center; justify-content: center; gap: .45em; font-size: .46em; line-height: 1.1; color: var(--gold-lo); }
+.names .with::before, .names .with::after { content: ""; width: 2.6em; height: 1px; background: linear-gradient(90deg, #0000, var(--gold)); }
+.names .with::after { background: linear-gradient(90deg, var(--gold), #0000); }
+/* gold flourishes that draw themselves between the lines */
+.hf { display: block; width: min(200px, 56vw); height: 24px; margin: 0 auto; color: var(--gold); stroke-dasharray: 1; animation: drawLine 1.5s ease-in-out var(--d) both; }
+.hf.small { width: min(130px, 36vw); height: 18px; }
+/* sparkles around the names */
+.spark {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; margin: calc(var(--s) / -2);
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fffaea 0 15%, var(--gold-hi) 38%, var(--gold) 70%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle 3.4s ease-in-out var(--d) infinite both;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  16% { opacity: 1; transform: scale(1) rotate(45deg); }
+  34% { opacity: 0; transform: scale(.2) rotate(90deg); }
+}
 .parents { font-size: clamp(17px, 4.4vw, 21px); font-weight: 600; line-height: 1.45; color: var(--ink); text-wrap: balance; }
 .parents .home { color: var(--muted); }
 .names .parents { display: block; margin: 8px 0 6px; font-family: var(--serif); font-style: normal; } /* the groom's family, inside the names */

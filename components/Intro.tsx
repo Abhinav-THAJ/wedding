@@ -78,6 +78,7 @@ export default function Intro() {
       });
       ov.current?.classList.add("out");
       names.current?.classList.add("fly");
+      document.documentElement.classList.add("opening"); // the card starts filling in around the gliding names
     };
 
     const land = () => {

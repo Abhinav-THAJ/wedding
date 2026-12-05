@@ -56,9 +56,9 @@ export default function Ornaments() {
   );
 }
 
-export function Icon({ id, className }: { id: string; className?: string }) {
+export function Icon({ id, className, style }: { id: string; className?: string; style?: React.CSSProperties }) {
   return (
-    <svg className={className} aria-hidden="true">
+    <svg className={className} style={style} aria-hidden="true">
       <use href={`#${id}`} />
     </svg>
   );

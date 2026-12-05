@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`.rv, .rv *, .rv *::before, .rv *::after { animation: none !important; }
 .intro-ov, .intro-names { display: none !important; }
 .hero, .hero *, .hero *::before, .hero *::after { animation-play-state: running !important; }
-.petals { visibility: visible !important; }`}</style>
+.petals, .hero .names .write { visibility: visible !important; }`}</style>
         </noscript>
       </head>
       <body>{children}</body>
