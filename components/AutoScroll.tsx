@@ -5,12 +5,14 @@ import { useEffect } from "react";
 const SPEED = 32;          // pixels per second: a slow, readable glide
 const START_AFTER = 6500;  // ms: without the church intro, let the card play in first
 const AFTER_INTRO = 2600;  // ms after the names land on the card: let its details arrive first
-const RESUME_AFTER = 2300; // ms after the guest lets go
+const RESUME_AFTER = 2300; // ms after the page has come to rest
+const DRIFT = 3;           // px: the page moved more than this on its own, so the guest is scrolling
 
 /**
- * Slowly scrolls the page by itself. Any touch, click, wheel or key press stops it at once;
- * 2.3 seconds after the guest lets go it carries on from wherever they left the page.
- * It also waits while the guest is typing (RSVP) or using the map, and stops at the bottom.
+ * Slowly scrolls the page by itself, and always gives way to the guest. Any touch, click, wheel
+ * or key press stops it at once, and so does any scrolling it didn't do itself. A fast swipe keeps
+ * its full glide: the 2.3 seconds only start once the page has stopped moving, then it carries on
+ * from there. It also waits while the guest is typing (RSVP) or using the map, and stops at the bottom.
  */
 export default function AutoScroll() {
   useEffect(() => {
@@ -21,7 +23,8 @@ export default function AutoScroll() {
     const root = document.documentElement;
     let waitingIntro = !root.classList.contains("landed");
     let waitUntil = waitingIntro ? Infinity : performance.now() + START_AFTER;
-    let pos = window.scrollY;
+    let pos = window.scrollY;  // where auto-scroll last put the page
+    let seen = window.scrollY; // where the page was on the previous frame
     let last = 0;
     let raf = 0;
 
@@ -41,8 +44,19 @@ export default function AutoScroll() {
         waitingIntro = false;
         waitUntil = now + AFTER_INTRO;
       }
+      const y = window.scrollY;
+      const resting = now >= waitUntil && !held;
+      if (resting && Math.abs(y - pos) > DRIFT) {
+        // The page moved without us (a swipe, fling, scrollbar drag or link jump): step aside
+        waitUntil = now + RESUME_AFTER;
+      } else if (!resting && Math.abs(y - seen) > 0.5) {
+        // Still gliding from the guest's swipe: start the 2.3 s only once it has stopped
+        waitUntil = Math.max(waitUntil, now + RESUME_AFTER);
+      }
+      seen = y;
+
       if (held || now < waitUntil) {
-        pos = window.scrollY; // pick up from wherever the guest left it
+        pos = y; // pick up from wherever the guest leaves it
       } else {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (pos < max - 1) {
@@ -57,6 +71,7 @@ export default function AutoScroll() {
     const opts = { passive: true } as const;
     const listeners: [EventTarget, string, EventListener][] = [
       [window, "touchstart", hold],
+      [window, "touchmove", hold],
       [window, "touchend", release],
       [window, "touchcancel", release],
       [window, "mousedown", hold],
