@@ -98,11 +98,10 @@ export function Footer() {
         <p className="foot-wed-pre">Followed by the</p>
         <p className="foot-wed-name">{M.name}</p>
         <p className="foot-wed-date">{weekday(wed)}, {longDate(wed)}, {time12(wed)}</p>
-        <p className="foot-wed-venue">
-          {M.venue}, {M.place}
-          {" · "}
-          <a href={M.maps} target="_blank" rel="noopener">Directions</a>
-        </p>
+        <p className="foot-wed-venue">{M.venue}, {M.place}</p>
+        <div className="actions">
+          <a className="btn" href={M.maps} target="_blank" rel="noopener"><Icon id="pin" />Directions</a>
+        </div>
       </Reveal>
       <Reveal className="foot-text">
         <Icon id="flourish" className="flourish draw" />
