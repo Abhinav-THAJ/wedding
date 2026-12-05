@@ -6,64 +6,55 @@
   ─────────────────────────────────────────────────────────────
 */
 window.WEDDING = {
-  // The couple
-  partnerOne: "Vibina",
-  partnerOneFull: "Vibina Vincent",
-  partnerTwo: "Jose",
-  partnerTwoFull: "Jose Varghese",
+  groom: "Jose",
+  groomFull: "Jose Varghese",
+  bride: "Vibina",
+  brideFull: "Vibina Vincent",
 
-  // Opening verse
-  verse: "The Lord has done great things for us, and we are filled with joy.",
+  verse: "The Lord has done great things for us and we are filled with joy",
   verseRef: "Psalm 126:3",
 
-  // Hosts (bride's parents) and the invitation wording
-  hosts: "Mr. Vincent V A & Mrs. Bindu Vincent",
-  hostsHome: "Veliyath House, West Angadi, Koratty",
-  invite: "We cordially invite your esteemed presence & blessings, with family, on the auspicious occasion of the engagement of our daughter",
-  partnerTwoParents: "Son of Mr. P T Varghese & Mrs. Moly Varghese, Potteparambil House, South Thanissery",
+  // Hosts (groom's parents) and the invitation wording
+  hosts: "Mr. P T Varghese & Mrs. Moly Varghese",
+  hostsHome: "Potteparambil House, South Thanissery",
+  invite: "With family, we cordially invite you to the Marriage of our Son",
+  brideParents: "D/o Mr. Vincent V A & Mrs. Bindu Vincent",
+  brideHome: "Veliyath House, West Angadi, Koratty",
+
+  // Shown side by side in the ceremony section
+  families: [
+    { side: "Groom's parents", names: ["Mr. P T Varghese", "Mrs. Moly Varghese"], home: "Potteparambil House, South Thanissery" },
+    { side: "Bride's parents", names: ["Mr. Vincent V A", "Mrs. Bindu Vincent"], home: "Veliyath House, West Angadi, Koratty" }
+  ],
 
   timezone: "Asia/Kolkata",
 
-  // The celebrations, in order. The countdown points at the next one.
-  events: [
-    {
-      name: "Engagement",
-      date: "2027-01-13T12:00",
-      durationHours: 3,
-      venue: "St. Mary's Forane Church",
-      place: "Koratty",
-      maps: "https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Koratty",
-      // optional second stop for the same event
-      after: {
-        name: "Reception",
-        venue: "Queen Mary Parish Hall",
-        place: "Koratty",
-        maps: "https://www.google.com/maps/search/?api=1&query=Queen+Mary+Parish+Hall+Koratty"
-      }
-    },
-    {
-      name: "Marriage",
-      date: "2027-01-17T15:00",
-      durationHours: 3,
-      note: "Will, Deo volente, be solemnised at",
-      venue: "St. Xavier's Church",
-      place: "South Thanissery, Mala",
-      maps: "https://www.google.com/maps/search/?api=1&query=St.+Xavier%27s+Church+South+Thanissery+Mala"
-    }
-  ],
+  marriage: {
+    name: "Marriage",
+    date: "2027-01-17T15:00",
+    durationHours: 3,
+    venue: "St. Xavier's Church",
+    place: "South Thanissery, Mala",
+    maps: "https://www.google.com/maps/search/?api=1&query=St.+Xavier%27s+Church+South+Thanissery+Mala",
+    mapEmbedQuery: "St. Xavier's Church, South Thanissery, Mala, Kerala"
+  },
 
-  quote: "When you love and laugh abundantly, you live a beautiful life.",
+  engagement: {
+    name: "Engagement",
+    date: "2027-01-13T12:00",
+    venue: "St. Mary's Forane Church",
+    place: "Koratty",
+    maps: "https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Forane+Church+Koratty"
+  },
 
-  bestWishes: "Iveena Vincent & Naveena Vincent",
-  sharingHappiness: "Friends & Family",
+  bestWishes: "Family & Friends",
 
-  // Contact shown on the card; RSVPs go to this WhatsApp number
-  contactName: "Vincent V A",
-  phone: "+91 93875 23639",
-  whatsapp: "919387523639",
+  // RSVP: replies are sent to this WhatsApp number (country code + number, digits only,
+  // e.g. "919876543210"). Leave empty to hide the "Confirm attendance" section.
+  whatsapp: "",
+  whatsappName: "the Varghese family",
+  maxGuests: 8,
 
-  rsvp: {
-    enabled: true,
-    maxGuests: 8
-  }
+  // Optional phone number shown at the bottom, e.g. "+91 98765 43210"
+  phone: ""
 };

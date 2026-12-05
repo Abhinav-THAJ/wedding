@@ -1,12 +1,19 @@
-# Vibina & Jose: invitation website
+# Jose & Vibina: wedding invitation website
 
-Online invitation for the engagement (13 January 2027, St. Mary's Forane Church, Koratty) and marriage (17 January 2027, St. Xavier's Church, South Thanissery, Mala) of Vibina Vincent and Jose Varghese.
+Online invitation for the marriage of Jose Varghese with Vibina Vincent: Sunday 17 January 2027, 3:00 pm, St. Xavier's Church, South Thanissery, Mala. The engagement is on 13 January 2027 at St. Mary's Forane Church, Koratty.
 
-Guests tap the gold seal, the envelope opens, and the card becomes the page: the blessing, both families, each celebration with directions and an "Add to calendar" link, and an RSVP form that sends the reply on WhatsApp.
+The page opens straight onto the card (ivory, cream roses, the couple illustration), then:
+
+- Save the date: live countdown and a January 2027 calendar with both days marked
+- The marriage: both families, the date, venue, Directions, Add to calendar (Google, plus an .ics file for iPhone and Outlook) and a map
+- The engagement, with directions
+- Confirm attendance: replies sent on WhatsApp (shown once a number is set)
 
 ## Changing details
 
-Edit **`config.js`** only. Names, wording, events, venues, map links, the contact number and the WhatsApp number for RSVPs all live there. Set `rsvp.enabled` to `false` to hide the RSVP form.
+Edit **`config.js`** only: names, wording, dates, venues, map links, the WhatsApp number for RSVPs and an optional phone number.
+
+The artwork in `assets/` was cut from the printed card.
 
 ## Preview locally
 
@@ -18,6 +25,4 @@ Then open http://localhost:5173.
 
 ## Put it online (free, GitHub Pages)
 
-1. Push to GitHub.
-2. In the repo: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pick `main` and `/ (root)`, save.
-3. Your site will be at `https://<your-username>.github.io/wedding/` in a minute or two.
+In the repo on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pick `main` and `/ (root)`, save. The site appears at `https://abhinav-thaj.github.io/wedding/` within a minute or two.
