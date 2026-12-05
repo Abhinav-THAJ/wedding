@@ -8,7 +8,7 @@ import { asset } from "@/lib/dates";
   The opening: a church front draws itself in gold, its doors swing open, light pours out and
   the full names appear side by side in the doorway. Then the church fades and the names glide apart,
   the bride's up and the groom's down, landing exactly on the names of the card (see Hero),
-  which then plays the rest of itself in. A tap, key or wheel skips straight to the card.
+  which then plays the rest of itself in. It always plays through: taps don't skip it.
 
   The overlay shows from the first paint (CSS). When it ends, "landed" goes on <html>, which releases
   the card's own animations. Reduced motion skips the opening; no JavaScript: see app/layout.tsx.
@@ -85,15 +85,9 @@ export default function Intro() {
       if (done) return;
       done = true;
       timers.forEach(clearTimeout);
-      off();
       root.classList.add("landed");
       setGone(true);
     };
-
-    const skip = () => land();
-    const evs = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
-    const off = () => evs.forEach((e) => window.removeEventListener(e, skip));
-    evs.forEach((e) => window.addEventListener(e, skip, { passive: true }));
 
     (async () => {
       await Promise.race([document.fonts?.ready, sleep(2500)]);
@@ -110,10 +104,7 @@ export default function Intro() {
       land();
     })();
 
-    return () => {
-      timers.forEach(clearTimeout);
-      off();
-    };
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   if (gone) return null;
