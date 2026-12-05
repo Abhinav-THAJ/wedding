@@ -20,8 +20,8 @@ function EventBox({ ev, icon, highlight, delay }: { ev: WeddingEvent; icon: stri
 }
 
 // The printed card. Everything here animates on load with CSS alone (see "Hero entrance" in globals.css),
-// in this order: roses bloom, verse, invitation, groom's parents, names written one after the other,
-// bride's parents, the engagement box (highlighted), the wedding box, the couple walking in, best wishes.
+// in this order: roses bloom, verse, invitation, bride's family, names written one after the other,
+// groom's family, the engagement box (highlighted), the wedding box, the couple walking in, best wishes.
 export default function Hero() {
   const A = W.first;
   const B = W.second;

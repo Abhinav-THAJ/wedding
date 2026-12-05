@@ -1,27 +1,28 @@
 /*
   ─────────────────────────────────────────────────────────────
   EDIT THIS FILE to change anything on the invitation.
-  Wording follows the printed card. "first" is shown first (Jose), "second" after (Vibina).
+  "first" is shown first (Vibina, with her family's line above her name),
+  "second" after (Jose, with his family's line below his name).
   Dates are the venue's local time, "YYYY-MM-DDTHH:MM" (24-hour clock),
   and utcOffset is that place's offset from UTC (India is "+05:30").
   ─────────────────────────────────────────────────────────────
 */
 export const wedding = {
   first: {
-    name: "Jose",
-    full: "Jose Varghese",
-    relation: "S/o.",
-    side: "Groom's parents",
-    parents: ["Mr. P T Varghese", "Mrs. Molly Varghese"],
-    home: "Potteparambil House, South Thanissery"
-  },
-  second: {
     name: "Vibina",
     full: "Vibina Vincent",
     relation: "D/o.",
     side: "Bride's parents",
     parents: ["Mr. Vincent V A", "Mrs. Bindu Vincent"],
     home: "Veliyath House, West Angadi, Koratty"
+  },
+  second: {
+    name: "Jose",
+    full: "Jose Varghese",
+    relation: "S/o.",
+    side: "Groom's parents",
+    parents: ["Mr. P T Varghese", "Mrs. Molly Varghese"],
+    home: "Potteparambil House, South Thanissery"
   },
 
   verse: "The Lord has done great things for us and we are filled with joy",
